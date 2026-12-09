@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
-const BACKEND_URL = "https://smartvision-backend-1.onrender.com";
+const BACKEND_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://127.0.0.1:8000"
+    : "https://smartvision-backend-1.onrender.com";
 
 function App() {
   const [selectedFile, setSelectedFile] = useState(null);
